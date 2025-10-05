@@ -1,0 +1,46 @@
+diff -Nuar a/Makefile b/Makefile
+--- a/Makefile	2025-10-05 21:57:17.279967631 +0800
++++ b/Makefile	2025-10-05 22:06:36.166519115 +0800
+@@ -43,9 +43,9 @@
+ GLEW_PREFIX ?= /usr
+ GLEW_DEST ?= /usr
+ BINDIR    ?= $(GLEW_DEST)/bin
+-LIBDIR    ?= $(GLEW_DEST)/lib
++LIBDIR    ?= $(GLEW_DEST)/lib64
+ INCDIR    ?= $(GLEW_DEST)/include/GL
+-PKGDIR    ?= $(GLEW_DEST)/lib/pkgconfig
++PKGDIR    ?= $(GLEW_DEST)/lib64/pkgconfig
+ 
+ ifneq ($(GLEW_NO_GLU), -DGLEW_NO_GLU)
+ LIBGLU = glu
+@@ -258,7 +258,7 @@
+ 
+ clean:
+ 	$(RM) -r tmp/
+-	$(RM) -r lib/
++	$(RM) -r lib64/
+ 	$(RM) -r bin/
+ 	$(RM) glew.pc
+ 
+@@ -275,10 +275,10 @@
+ 	cp -a doc $(DIST_DIR)
+ 	cp -a *.txt $(DIST_DIR)
+ 	cp -a bin $(DIST_DIR)
+-	cp -a lib $(DIST_DIR)
++	cp -a lib64 $(DIST_DIR)
+ 	$(RM) -f $(DIST_DIR)/bin/*/*/*.pdb $(DIST_DIR)/bin/*/*/*.exp
+ 	$(RM) -f $(DIST_DIR)/bin/*/*/glewinfo-*.exe $(DIST_DIR)/bin/*/*/visualinfo-*.exe 
+-	$(RM) -f $(DIST_DIR)/lib/*/*/*.pdb $(DIST_DIR)/lib/*/*/*.exp
++	$(RM) -f $(DIST_DIR)/lib64/*/*/*.pdb $(DIST_DIR)/lib64/*/*/*.exp
+ 	$(UNIX2DOS) $(DIST_DIR)/include/GL/*.h
+ 	$(UNIX2DOS) $(DIST_DIR)/doc/*.txt
+ 	$(UNIX2DOS) $(DIST_DIR)/doc/*.html
+@@ -291,7 +291,7 @@
+ 	$(RM) -r $(DIST_DIR)
+ 	mkdir -p $(DIST_DIR)
+ 	mkdir -p $(DIST_DIR)/bin
+-	mkdir -p $(DIST_DIR)/lib
++	mkdir -p $(DIST_DIR)/lib64
+ 	cp -a auto $(DIST_DIR)
+ 	$(RM) -Rf $(DIST_DIR)/auto/registry
+ 	$(RM) -Rf $(DIST_DIR)/auto/glfixes
